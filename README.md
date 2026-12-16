@@ -4,14 +4,19 @@
 
 ## Shipping a Windows release
 
-Use Windows x64, PowerShell 7.3+, .NET SDK 10 with Windows desktop support, .NET Framework 4.8 developer tools, Node.js, Git, GitHub CLI and Zig 0.14.1. For an isolated Zig install run `python -m pip install --target .test/compiler ziglang==0.14.1`. Sign in with `gh auth login` using an account with access to both repositories. WiX is restored by the build.
+1. Set `<Version>` in `Checkpoint/Checkpoint.csproj` to a higher three-part version, such as `0.17.1`.
+2. Optionally add a matching `## 0.17.1` section to `public/CHANGELOG.md` for release notes. Without an entry, the publisher uses a generic download description. Review the public files for private information.
+3. Push or merge to private `main`. [Windows Actions](https://github.com/neelrajdev/Plyfinch-Source/actions/workflows/windows.yml) runs tests and builds both packages. A new stable version publishes approved documentation, the installer, portable ZIP and SHA-256 checksums to [Plyfinch](https://github.com/neelrajdev/Plyfinch/releases). Existing stable versions are skipped. Pull requests only run checks.
 
-1. Review the changes with `git status` and explicitly stage new source files. Tracked changes are included automatically by the publisher.
-2. Add a short public section at the top of `public/CHANGELOG.md` headed `## 0.17.1` (replace with your new version). Review every change under `public/` for private information.
-3. Close the portable app. Run `./publish.ps1 -Version 0.17.1`. This updates the version, tests, builds, commits, pushes to the private main branch, copies only approved public documentation to a separate clone and publishes the EXE, portable ZIP and SHA-256 checksums. Published releases are never overwritten.
-4. Verify the live release with `dotnet run --project tests -c Release -- verify-release` immediately after a local release. This compares anonymous downloads against the original packages without launching them.
+### Publishing credentials
 
-Ordinary pushes and pull requests run Windows CI. Local publishing uses the signed-in CLI. For fully hosted publishing on new versions, optionally configure a private Actions secret named `PLYFINCH_RELEASE_TOKEN` with Contents read/write access only to the public release repository. With that mode enabled, commit the new project version and changelog and push main directly. Use one publisher per version. No token belongs in either checkout.
+Create a [fine-grained token](https://github.com/settings/personal-access-tokens/new?name=Plyfinch%20Releases&target_name=neelrajdev&expires_in=90&contents=write) limited to **Only select repositories → neelrajdev/Plyfinch** with **Contents → Read and write**. Store it as `PLYFINCH_RELEASE_TOKEN` in [Plyfinch-Source Actions secrets](https://github.com/neelrajdev/Plyfinch-Source/settings/secrets/actions). Renew before expiry. Never commit the value.
+
+To test access, select **Run workflow** on main and leave **Check release credentials without publishing** enabled. The check uses a dry run against the public clone. Rerun a failed push job after fixing the secret.
+
+### Local builds
+
+Use Windows x64, PowerShell 7.3+, .NET SDK 10 with Windows desktop support, .NET Framework 4.8 developer tools, Node.js, Git, GitHub CLI and Zig 0.14.1. For an isolated Zig install run `python -m pip install --target .test/compiler ziglang==0.14.1`. WiX is restored by the build. Run `./tools/pack.ps1` to build and test locally. The legacy `publish.ps1` script also pushes to main, so use ordinary Git pushes for hosted releases.
 
 The public package includes the browser extension files and background checker needed at runtime. The repository, build workflow and test harness remain private. The app checks stable releases through Settings. Automatic checks are opt-in. A ZIP requires manual extraction after verification.
 
