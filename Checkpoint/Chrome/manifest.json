@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Plyfinch for Chrome and Edge",
+  "version": "0.4.1",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9HJ4yLY5wiAX0oxOwWXwFQ3r/KMfnXK8NUQYiacUVbmTIbUf1KIC43y+0O4JMuNbT6hqQJi1/DNxfQC2ERUPA/q+nhkLcUd3rTfl/1RZzvYdiHeJ6mmJD+Sg7Fvnv0bxhlpUlrxhQrZlHl5ugGM0yG1pBQFaTa7apgIRFXrLvjLfmueMdOldqOK6feCcT7zFx27bPiksk8B7GRJYmWSrobV6gHsf2oghYkexj26v/kmqkIBCnTaoUHt2JlEDHWrcYljhzlsJmm7uQMJ93oFgJj8NAO1StAZuAGsdFknKd/72mXXQ1LMSTEFSGr6yAJxt7BWoeMOeC4wcOVLCTBQalQIDAQAB",
+  "description": "Save and reopen groups of tabs with Plyfinch for Windows.",
+  "incognito": "not_allowed",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "nativeMessaging"
+  ],
+  "action": {
+    "default_title": "Connect to Plyfinch",
+    "default_icon": {
+      "16": "finch-16.png",
+      "32": "finch-32.png",
+      "48": "finch-48.png",
+      "128": "finch-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "finch-16.png",
+    "32": "finch-32.png",
+    "48": "finch-48.png",
+    "128": "finch-128.png"
+  }
+}

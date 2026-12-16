@@ -1,0 +1,9 @@
+<Project>
+  <!-- Keep the application and its workload harness on identical desktop runtime settings. -->
+  <PropertyGroup>
+    <TieredCompilation>false</TieredCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="8" />
+  </ItemGroup>
+</Project>

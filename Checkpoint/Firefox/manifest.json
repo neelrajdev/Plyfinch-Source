@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Plyfinch for Firefox",
+  "version": "0.4.1",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "checkpoint@local.checkpoint.workspace",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "browsingActivity"
+        ]
+      }
+    }
+  },
+  "description": "Save and reopen regular browser tabs with Plyfinch for Windows.",
+  "incognito": "not_allowed",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "nativeMessaging"
+  ],
+  "action": {
+    "default_title": "Connect to Plyfinch",
+    "default_icon": {
+      "16": "finch-16.png",
+      "32": "finch-32.png",
+      "48": "finch-48.png",
+      "128": "finch-128.png"
+    }
+  },
+  "background": {
+    "scripts": [
+      "worker.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "finch-16.png",
+    "32": "finch-32.png",
+    "48": "finch-48.png",
+    "128": "finch-128.png"
+  }
+}

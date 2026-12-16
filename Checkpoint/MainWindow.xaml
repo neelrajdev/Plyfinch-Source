@@ -1,0 +1,101 @@
+<Window x:Class="Checkpoint.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Plyfinch" Width="1100" Height="770" MinWidth="880" MinHeight="610" WindowStartupLocation="CenterScreen" Background="{DynamicResource InkCanvas}" Foreground="{DynamicResource InkText}" FontFamily="pack://application:,,,/Plyfinch;component/Fonts/#Inter, Segoe UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal">
+ <WindowChrome.WindowChrome><WindowChrome CaptionHeight="37" ResizeBorderThickness="7" GlassFrameThickness="0" CornerRadius="11" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
+ <Window.Resources><ResourceDictionary Source="Theme.xaml"/></Window.Resources>
+ <Grid x:Name="Frame" Background="{DynamicResource InkCanvas}">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Grid x:Name="SidebarSlot" Width="76" ClipToBounds="True">
+   <Border x:Name="Rail" HorizontalAlignment="Left" Background="{DynamicResource InkRail}" BorderBrush="{DynamicResource InkLine}">
+    <StackPanel>
+     <Grid>
+      <Border x:Name="NavIndicator" VerticalAlignment="Top" Height="42" CornerRadius="12" Background="{DynamicResource InkBrand}" IsHitTestVisible="False">
+       <Border.RenderTransform><TranslateTransform x:Name="IndicatorOffset"/></Border.RenderTransform>
+      </Border>
+      <StackPanel x:Name="Nav"/>
+     </Grid>
+     <Border x:Name="DockDivider" Height="1" Background="{DynamicResource InkLine}" Margin="6,5,6,5"/>
+     <Button x:Name="ExpandSidebar" Padding="0" Height="38" Background="Transparent" Foreground="{DynamicResource InkMuted}"
+             AutomationProperties.Name="Expand sidebar" ToolTip="Expand sidebar (Ctrl+B)" ToolTipService.Placement="Right" Click="SidebarClick"/>
+    </StackPanel>
+   </Border>
+     <Grid VerticalAlignment="Top" Height="34" x:Name="RailHeader">
+      <Image x:Name="AppMark" Source="Brand/finch.png" Width="31" Height="31" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False" AutomationProperties.Name="Plyfinch"/>
+      <Button x:Name="CollapseSidebar" HorizontalAlignment="Right" Width="34" Height="34" Padding="0" WindowChrome.IsHitTestVisibleInChrome="True"
+              Background="Transparent" Foreground="{DynamicResource InkMuted}" AutomationProperties.Name="Collapse sidebar" ToolTip="Collapse sidebar (Ctrl+B)" Click="SidebarClick"/>
+     </Grid>
+     <StackPanel x:Name="UsagePanel" VerticalAlignment="Bottom">
+     <TextBlock x:Name="UsageHeading" Text="System usage" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,12"/>
+     <DockPanel><TextBlock Text="CPU" Foreground="{DynamicResource InkMuted}"/><TextBlock x:Name="Cpu" TextAlignment="Right" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular"/></DockPanel>
+     <Border x:Name="CpuTrack" Background="{DynamicResource InkLine}" Height="5" CornerRadius="3" Margin="0,7,0,12"><Border x:Name="CpuBar" CornerRadius="3" RenderTransformOrigin="0,0.5">
+      <Border.RenderTransform><ScaleTransform x:Name="CpuFill" ScaleX="0"/></Border.RenderTransform>
+     </Border></Border>
+     <DockPanel><TextBlock x:Name="RamLabel" Text="Memory" Foreground="{DynamicResource InkMuted}"/><TextBlock x:Name="Ram" TextAlignment="Right" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular"/></DockPanel>
+     <Border x:Name="RamTrack" Background="{DynamicResource InkLine}" Height="5" CornerRadius="3" Margin="0,7,0,7"><Border x:Name="RamBar" CornerRadius="3" RenderTransformOrigin="0,0.5">
+      <Border.RenderTransform><ScaleTransform x:Name="RamFill" ScaleX="0"/></Border.RenderTransform>
+     </Border></Border>
+     <TextBlock x:Name="TotalRam" Foreground="{DynamicResource InkMuted}" FontSize="12"/>
+    </StackPanel>
+  </Grid>
+  <Grid Grid.Column="1">
+   <Grid.RowDefinitions><RowDefinition Height="38"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" WindowChrome.IsHitTestVisibleInChrome="True" x:Name="Caption"/>
+   <DockPanel x:Name="PageHeader" Grid.Row="1" Margin="28,3,28,19">
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" x:Name="Tools"/>
+    <TextBlock x:Name="Heading" FontSize="27" FontWeight="Bold" VerticalAlignment="Center"/>
+   </DockPanel>
+   <Grid Grid.Row="2" Margin="28,0,23,0" x:Name="Body">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Border x:Name="Hero" CornerRadius="14" Height="158" BorderBrush="{DynamicResource InkLine}" BorderThickness="1" Margin="0,0,5,0">
+     <Grid>
+     <Grid x:Name="Vista" IsHitTestVisible="False" ClipToBounds="True" SizeChanged="FitVista">
+      <Rectangle x:Name="Sky" Margin="-10,0" RenderOptions.BitmapScalingMode="HighQuality">
+       <Rectangle.RenderTransform><TranslateTransform x:Name="SkyOffset"/></Rectangle.RenderTransform>
+      </Rectangle>
+      <Rectangle x:Name="Shore" Margin="-20,0" RenderOptions.BitmapScalingMode="HighQuality">
+       <Rectangle.RenderTransform><TranslateTransform x:Name="ShoreOffset"/></Rectangle.RenderTransform>
+      </Rectangle>
+      <Border x:Name="Veil"/>
+     </Grid>
+     <Grid Margin="22,0">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="0.55*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <StackPanel VerticalAlignment="Center" MaxWidth="345" HorizontalAlignment="Left">
+      <StackPanel Orientation="Horizontal"><Ellipse Width="8" Height="8" Fill="{DynamicResource InkSuccess}" Margin="0,2,9,0"/><TextBlock x:Name="Mode" Foreground="{DynamicResource InkText}" FontWeight="SemiBold" FontSize="13"/></StackPanel>
+      <TextBlock x:Name="TitleLine" FontSize="32" FontWeight="Bold" Margin="0,6,0,5" TextTrimming="CharacterEllipsis"/>
+      <TextBlock x:Name="Description" TextTrimming="CharacterEllipsis" MaxHeight="43" Foreground="{DynamicResource InkMuted}" FontSize="14" TextWrapping="Wrap" MaxWidth="335" HorizontalAlignment="Left"/>
+     </StackPanel>
+     <StackPanel Grid.Column="2" x:Name="HeroActions" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+     </Grid></Grid>
+    </Border>
+    <DockPanel Grid.Row="1" Margin="0,18,0,13" x:Name="Bar">
+     <StackPanel x:Name="BarRight" DockPanel.Dock="Right" Orientation="Horizontal"/>
+     <StackPanel x:Name="Filters" Orientation="Horizontal"/>
+    </DockPanel>
+    <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" Grid.Row="2" Margin="0,0,0,12"><StackPanel x:Name="Rows" Margin="0,0,5,0"/></ScrollViewer>
+   </Grid>
+   <Border x:Name="Bottom" Grid.Row="3" BorderThickness="0,1,0,0" Background="{DynamicResource InkRail}" BorderBrush="{DynamicResource InkLine}" Padding="30,17">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" x:Name="Actions"/>
+     <StackPanel VerticalAlignment="Center">
+      <TextBlock x:Name="Summary" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis"/>
+      <TextBlock x:Name="Note" FontSize="12.5" Foreground="{DynamicResource InkMuted}" Margin="0,4,8,0" TextWrapping="Wrap"/>
+     </StackPanel>
+    </DockPanel>
+   </Border>
+  </Grid>
+  <Border Grid.ColumnSpan="2" x:Name="Shade" Background="#A005060F" Visibility="Collapsed" Panel.ZIndex="10"/>
+  <Border x:Name="ProgressShade" Grid.ColumnSpan="2" Panel.ZIndex="9" Visibility="Collapsed" Background="#B007080F">
+   <Border Width="406" CornerRadius="20" Padding="30,28" Background="{DynamicResource InkSurface}" BorderThickness="1" BorderBrush="{DynamicResource InkEdge}" VerticalAlignment="Center">
+    <StackPanel>
+     <Grid Height="66" Width="66" HorizontalAlignment="Center">
+      <Ellipse Stroke="{DynamicResource InkLine}" StrokeThickness="4"/>
+      <Path Data="M 33,2 A 31,31 0 0 1 63,40" Stroke="{DynamicResource InkBrand}" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" RenderTransformOrigin="0.5,0.5">
+       <Path.RenderTransform><RotateTransform x:Name="ProgressSpin"/></Path.RenderTransform>
+      </Path>
+      <Image Source="Brand/finch.png" Width="37" Height="37" RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False"/>
+     </Grid>
+     <TextBlock x:Name="ProgressTitle" FontSize="21" Margin="0,18,0,7" FontWeight="Bold" TextAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+     <TextBlock x:Name="ProgressDetail" Foreground="{DynamicResource InkMuted}" TextAlignment="Center" FontSize="14" TextWrapping="Wrap" LineHeight="21" MinHeight="42"/>
+    </StackPanel>
+   </Border>
+  </Border>
+ </Grid></Window>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="Plyfinch">
+  <defs>
+    <linearGradient id="upper" x1="0" y1=".04" x2="1" y2=".92">
+      <stop stop-color="#93F9F0"/><stop offset=".5" stop-color="#4DC3FF"/><stop offset="1" stop-color="#6574FF"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".24" y1="0" x2=".81" y2="1">
+      <stop stop-color="#B6A2FF"/><stop offset=".5" stop-color="#976DFF"/><stop offset="1" stop-color="#5B44E6"/>
+    </linearGradient>
+    <linearGradient id="lower" x1="0" y1="1" x2=".82" y2="0">
+      <stop stop-color="#895BFF"/><stop offset=".6" stop-color="#5752E5"/><stop offset="1" stop-color="#4332B3"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#lower)" d="M16 45L37 35 64 64 41 105Q34 117 24 120Q16 122 16 114Z"/>
+  <path fill="url(#fold)" d="M16 51L44 37 74 55 45 85Z"/>
+  <path fill="url(#upper)" d="M16 45C16 30 28 20 41 17L85 7C107 2 120 16 113 36L106 59Q102 71 90 74L45 85L57 65Q61 58 69 56L79 53Q89 51 87 40Q86 32 77 34L43 43Q28 46 16 62Z"/>
+</svg>

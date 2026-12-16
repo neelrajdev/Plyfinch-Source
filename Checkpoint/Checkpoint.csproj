@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Plyfinch</AssemblyName>
+    <RootNamespace>Checkpoint</RootNamespace>
+    <Product>Plyfinch</Product>
+    <Title>Plyfinch</Title>
+    <Description>Plyfinch workspace manager</Description>
+    <Version>0.17.0</Version>
+    <ApplicationIcon>Brand/plyfinch.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="Chrome/**/*" CopyToOutputDirectory="PreserveNewest"/>
+    <Content Include="Firefox/**/*" CopyToOutputDirectory="PreserveNewest"/>
+    <EmbeddedResource Include="VerifyApps.ps1" LogicalName="VerifyApps.ps1" />
+    <Content Include="CheckBackground.bat" CopyToOutputDirectory="PreserveNewest"/>
+
+    <Resource Include="Brand/finch.png"/>
+    <Resource Include="Scenes/*.png"/>
+    <Resource Include="Fonts/Inter-*.ttf"/>
+    <Content Include="Licenses/*.txt" CopyToOutputDirectory="PreserveNewest"/>
+    <Content Include="../native/bin/Plyfinch.Helper.exe" Link="Plyfinch.Helper.exe" CopyToOutputDirectory="PreserveNewest" Condition="Exists('../native/bin/Plyfinch.Helper.exe')"/>
+  </ItemGroup>
+</Project>

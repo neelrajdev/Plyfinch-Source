@@ -1,0 +1,35 @@
+name: Windows build and tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install Zig compiler
+        run: python -m pip install --target .test/compiler ziglang==0.14.1
+      - name: Test and build ZIP and installer
+        run: ./tools/pack.ps1
+      - name: Publish new stable versions when authorized
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.PLYFINCH_RELEASE_TOKEN }}
+        run: |
+          if ($env:GH_TOKEN) {
+            ./tools/release.ps1
+          } else {
+            Write-Host 'Build verified. Publishing is handled by the local publish.ps1 command.'
+          }

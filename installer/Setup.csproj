@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Plyfinch-Setup</AssemblyName>
+    <Product>Plyfinch</Product>
+    <Title>Plyfinch Setup</Title>
+    <Company>Plyfinch</Company>
+    <ApplicationIcon>../Checkpoint/Brand/plyfinch.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <DebugType>none</DebugType>
+    <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="../Checkpoint/Scenes/Iris-*.png" Link="Art/%(Filename)%(Extension)"/>
+    <Resource Include="../brand/plyfinch.png" Link="Art/logo.png"/>
+    <Resource Include="../Checkpoint/Fonts/Inter-SemiBold.ttf;../Checkpoint/Fonts/Inter-Regular.ttf" Link="Fonts/%(Filename)%(Extension)"/>
+    <EmbeddedResource Include="obj/package/Plyfinch.msi" LogicalName="Plyfinch.msi" />
+    <Compile Include="obj/package/Payload.cs" />
+  </ItemGroup>
+</Project>

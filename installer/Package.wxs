@@ -1,0 +1,42 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Plyfinch" Manufacturer="Plyfinch" Version="$(var.AppVersion)" Language="1033"
+           Scope="perUser" UpgradeCode="$(var.UpgradeCode)" ProductCode="$(var.ProductCode)" InstallerVersion="500">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Plyfinch is installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium" />
+    <Icon Id="Plyfinch.ico" SourceFile="Checkpoint\Brand\plyfinch.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="Plyfinch.ico"/>
+    <Property Id="ARPNOMODIFY" Value="1"/>
+    <Property Id="ARPNOREPAIR" Value="1"/>
+    <Property Id="DESKTOPLINK" Secure="yes"/>
+    <!-- Registry-keyed MSI components need the original directory when uninstalling from Settings. -->
+    <Property Id="INSTALLFOLDER" Secure="yes">
+      <RegistrySearch Id="PreviousLocation" Root="HKCU" Key="Software\Plyfinch\Installer" Name="Location" Type="raw" />
+    </Property>
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" Sequence="execute" />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsRoot" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Plyfinch"/>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="StartupFolder"/>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartLink" Guid="5176F74D-A23C-43C4-BB99-B6CF0EF87CF6">
+        <RemoveFile Id="RemoveStartupShortcut" Directory="StartupFolder" Name="Plyfinch installed at sign-in.lnk" On="uninstall" />
+        <Shortcut Id="PlyfinchStart" Name="Plyfinch" Target="[INSTALLFOLDER]Plyfinch.exe" WorkingDirectory="INSTALLFOLDER" Icon="Plyfinch.ico"/>
+        <RegistryValue Root="HKCU" Key="Software\Plyfinch\Installer" Name="Location" Type="string" Value="[INSTALLFOLDER]"/>
+        <RegistryValue Root="HKCU" Key="Software\Plyfinch\Installer" Name="StartLink" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopLink" Guid="730F961D-C45C-4AD7-BF01-B1355C111074" Condition="DESKTOPLINK = 1">
+        <Shortcut Id="PlyfinchDesktop" Name="Plyfinch" Target="[INSTALLFOLDER]Plyfinch.exe" WorkingDirectory="INSTALLFOLDER" Icon="Plyfinch.ico"/>
+        <RegistryValue Root="HKCU" Key="Software\Plyfinch\Installer" Name="DesktopLink" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </StandardDirectory>
+    <Feature Id="Application" Title="Plyfinch" Level="1">
+      <ComponentGroupRef Id="Files"/>
+      <ComponentRef Id="StartLink"/>
+      <ComponentRef Id="DesktopLink"/>
+    </Feature>
+  </Package>
+</Wix>
