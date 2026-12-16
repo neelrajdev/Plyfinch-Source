@@ -1,12 +1,30 @@
-# Plyfinch for Windows
+![Plyfinch for Windows](public/assets/panorama.png)
 
-**Private development repository** · [Public downloads and user guide](https://github.com/neelrajdev/Plyfinch) · [Latest release](https://github.com/neelrajdev/Plyfinch/releases/latest)
+# Plyfinch for Windows · Development
+
+[Public guide](https://github.com/neelrajdev/Plyfinch) · [Latest release](https://github.com/neelrajdev/Plyfinch/releases/latest) · [Windows builds](https://github.com/neelrajdev/Plyfinch-Source/actions/workflows/windows.yml)
+
+This private repository builds the Windows workspace manager, browser extensions and installer. Only the files listed in the publication script and the packaged downloads go to the public repository.
+
+| Directory | What lives here |
+| --- | --- |
+| [Checkpoint](Checkpoint) | WPF dashboard, workspace library, update checks and browser extensions |
+| [native](native) | Tray hotkeys and browser messaging helper |
+| [installer](installer) | Windows setup wizard and self-contained MSI |
+| [public](public) | Download page, release notes, screenshots and artwork |
+| [tests](tests) | Dashboard, release, browser and installer checks |
 
 ## Shipping a Windows release
 
-1. Set `<Version>` in `Checkpoint/Checkpoint.csproj` to a higher three-part version, such as `0.17.1`.
-2. Optionally add a matching `## 0.17.1` section to `public/CHANGELOG.md` for release notes. Without an entry, the publisher uses a generic download description. Review the public files for private information.
+1. Set `<Version>` in `Checkpoint/Checkpoint.csproj` to a higher three-part version, such as `0.17.2`.
+2. Optionally add a matching `## 0.17.2` section to `public/CHANGELOG.md` for release notes. Without an entry, the publisher uses a generic download description. Review the public files for private information.
 3. Push or merge to private `main`. [Windows Actions](https://github.com/neelrajdev/Plyfinch-Source/actions/workflows/windows.yml) runs tests and builds both packages. A new stable version publishes approved documentation, the installer, portable ZIP and SHA-256 checksums to [Plyfinch](https://github.com/neelrajdev/Plyfinch/releases). Existing stable versions are skipped. Pull requests only run checks.
+
+### Check a published version
+
+Run [Verify published update in Settings](https://github.com/neelrajdev/Plyfinch-Source/actions/workflows/check-update.yml) on main. It checks the original v0.17.0 portable archive against its pinned hash, opens its Settings page with an isolated library, clicks **Check for updates** and saves the dialog as a private test artifact. It never installs an update.
+
+Run `dotnet run --project tests -c Release -- verify-release` to download and verify both public packages. The updater can read `update.json` from the release when GitHub limits anonymous API requests. Check the version, sizes and hashes against the public release.
 
 ### Publishing credentials
 

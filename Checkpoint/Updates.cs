@@ -14,8 +14,16 @@ public sealed record AppRelease(Version Version,string Notes,string Asset,long S
     static readonly HttpClient Client=new(){Timeout=TimeSpan.FromSeconds(20),MaxResponseContentBufferSize=1024*1024};
     static AppRelease()=>Client.DefaultRequestHeaders.UserAgent.ParseAdd("Plyfinch/"+Current);
 
-    public static async Task<AppRelease> Latest(bool installed){
-        string json=await Client.GetStringAsync($"https://api.github.com/repos/{Repository}/releases/latest");
+    public static Task<AppRelease> Latest(bool installed)=>Lookup(installed,Client.GetStringAsync);
+    public static async Task<AppRelease> Lookup(bool installed,Func<string,Task<string>> get){
+        string json;
+        try{
+            json=await get($"https://api.github.com/repos/{Repository}/releases/latest");
+        }catch(HttpRequestException e) when(e.StatusCode is System.Net.HttpStatusCode.Forbidden or System.Net.HttpStatusCode.TooManyRequests){
+            // Shared networks may exhaust the anonymous API quota. Use the same
+            // parser and pinned repository download paths for both responses.
+            json=await get($"https://github.com/{Repository}/releases/latest/download/update.json");
+        }
         return Parse(json,installed);
     }
     public static AppRelease Parse(string json,bool installed){

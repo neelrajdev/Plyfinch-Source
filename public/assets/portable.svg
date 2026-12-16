@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="78" viewBox="0 0 300 78">
+<rect x="1" y="1" width="298" height="76" rx="15" fill="#26243F" stroke="#a490ed" stroke-opacity=".6"/>
+<g stroke="#E8E4FD" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path transform="translate(18 24) scale(1.24)" d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/>
+<path d="M268 29v17m-7-7 7 7 7-7m-18 11h22"/>
+</g>
+<g fill="#E8E4FD" font-family="Inter,Segoe UI,Arial,sans-serif">
+<text x="64" y="35" font-size="19" font-weight="700">Portable ZIP</text>
+<text x="64" y="55" font-size="13">ZIP    /    .NET 10 required</text></g></svg>

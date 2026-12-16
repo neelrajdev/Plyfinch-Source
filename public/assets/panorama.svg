@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Plyfinch, a Windows workspace manager">
+ <defs>
+  <clipPath id="frame"><rect width="1200" height="340" rx="24"/></clipPath>
+  <linearGradient id="night" x2="0" y2="1"><stop stop-color="#191635"/><stop offset=".62" stop-color="#725695"/><stop offset="1" stop-color="#30285a"/></linearGradient>
+  <radialGradient id="sunset"><stop stop-color="#ffdda3"/><stop offset=".34" stop-color="#ef9e9f"/><stop offset=".75" stop-color="#c580bb" stop-opacity=".4"/><stop offset="1" stop-color="#9f7fd3" stop-opacity="0"/></radialGradient>
+  <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#cf86b1"/><stop offset=".5" stop-color="#6b60af"/><stop offset="1" stop-color="#323371"/></linearGradient>
+  <linearGradient id="veil"><stop stop-color="#101127"/><stop offset=".33" stop-color="#16142d"/><stop offset=".72" stop-color="#171632" stop-opacity="0"/></linearGradient>
+  <linearGradient id="upper" x1="0" y1=".04" x2="1" y2=".92"><stop stop-color="#93F9F0"/><stop offset=".5" stop-color="#4DC3FF"/><stop offset="1" stop-color="#6574FF"/></linearGradient>
+  <linearGradient id="fold" x1=".24" y1="0" x2=".81" y2="1"><stop stop-color="#B6A2FF"/><stop offset=".5" stop-color="#976DFF"/><stop offset="1" stop-color="#5B44E6"/></linearGradient>
+  <linearGradient id="lower" x1="0" y1="1" x2=".82" y2="0"><stop stop-color="#895BFF"/><stop offset=".6" stop-color="#5752E5"/><stop offset="1" stop-color="#4332B3"/></linearGradient>
+  <path id="pine" d="M0 0l-7 23 4-2-9 21 6-3-12 25 8-4-13 24 21-5v13h4V79l21 5-13-24 8 4L6 39l6 3-9-21 4 2Z"/>
+  <g id="grove"><use href="#pine" transform="translate(0 25) scale(.75)"/><use href="#pine" transform="translate(16 10)"/><use href="#pine" transform="translate(36 42) scale(.64)"/><use href="#pine" transform="translate(49 24) scale(.8)"/><use href="#pine" transform="translate(67 37) scale(.6)"/></g>
+  <path id="star" d="M0-5 1-1 5 0 1 1 0 5-1 1-5 0-1-1Z"/>
+ </defs>
+ <g clip-path="url(#frame)">
+  <rect width="1200" height="340" fill="url(#night)"/>
+  <ellipse cx="865" cy="190" rx="474" ry="260" fill="url(#sunset)"/>
+  <g fill="#faecff"><use href="#star" x="657" y="52"/><use href="#star" x="1054" y="55"/><use href="#star" x="759" y="94"/><use href="#star" x="956" y="29"/>
+  <circle cx="727" cy="28" r="1.5"/><circle cx="763" cy="59" r="1"/><circle cx="812" cy="21" r="1.5"/><circle cx="905" cy="70" r="1"/><circle cx="1004" cy="44" r="1.5"/><circle cx="1123" cy="29" r="1"/><circle cx="692" cy="89" r="2"/><circle cx="573" cy="45" r="1.5"/><circle cx="1024" cy="98" r="1"/></g>
+  <circle cx="865" cy="138" r="57" fill="#ffe9c4" opacity=".12"/><circle cx="865" cy="138" r="48" fill="#ffefc4"/>
+  <path fill="#855581" d="M400 247 590 152 717 199 770 164 804 178 825 163 873 200 945 153 994 179 1069 87 1200 190V258Z"/>
+  <path fill="#5b477d" d="m475 262 179-148 52 54 32 4 77 51 88-6 110-99 35 16 67-62 85 85v116Z"/>
+  <path fill="#d7a8be" opacity=".8" d="m654 114 52 54-23-13-2 5-14-20-4 6Zm459-40-41 61-1-14-23 13Z"/>
+  <path fill="#3c366a" d="M320 110 516 185 599 141 674 191 711 197 788 231 889 227 1021 177 1124 143 1200 99V290H320Z"/>
+  <path fill="url(#lake)" d="M479 220H1199V340H479Z"/>
+  <path fill="#ffe5bf" d="M810 220h128l-67 3 22 3-70 1 36-4Zm16 13 91-2-53 5Zm-31 9 81-3 14 4Zm36 8 100-2-92 6Zm-61 13 113-5 21 4Zm23 9 69-2-20 4Z"/>
+  <path fill="#cfa9f7" d="M693 283 910 279 736 286Zm159 9 174-5-116 7Zm-69 12 88-2-45 4Z"/>
+  <g fill="#24214b">
+   <path d="M1200 133 1047 206 953 225 997 229 1087 236 1008 247 913 252 1200 285Z"/>
+   <use href="#grove" transform="translate(1000 184) scale(.5)"/><use href="#grove" transform="translate(1036 146) scale(.86)"/><use href="#grove" transform="translate(1100 95) scale(1.5)"/>
+   <path d="M200 234 541 143 718 216 787 226 738 228 676 246 761 260 486 311Z"/>
+   <use href="#grove" transform="translate(693 180) scale(.5)"/><use href="#grove" transform="translate(624 132) scale(.95)"/>
+  </g>
+  <g fill="#12132c">
+   <path d="M1200 187 1080 251 954 280 1121 281 887 338 754 340H1200Z"/>
+   <use href="#grove" transform="translate(1024 186) scale(.92)"/><use href="#grove" transform="translate(1092 95) scale(1.82)"/><use href="#pine" transform="translate(1183 36) scale(2.58)"/>
+   <path d="M0 130 465 159 653 236 832 293 731 300 614 340H0Z"/>
+   <use href="#grove" transform="translate(560 88) scale(1.88)"/><use href="#grove" transform="translate(678 192) scale(.89)"/>
+  </g>
+  <path fill="none" stroke="#332244" stroke-width="3" stroke-linecap="round" d="M919 87q10 0 16 7 2-8 14-11M951 71q7-1 12 5 3-7 10-8M956 109q5 0 10 4 1-6 8-7"/>
+  <rect width="1200" height="340" fill="url(#veil)"/>
+  <g transform="translate(58 78) scale(.88)">
+   <path fill="url(#lower)" d="M16 45L37 35 64 64 41 105Q34 117 24 120Q16 122 16 114Z"/>
+   <path fill="url(#fold)" d="M16 51L44 37 74 55 45 85Z"/>
+   <path fill="url(#upper)" d="M16 45C16 30 28 20 41 17L85 7C107 2 120 16 113 36L106 59Q102 71 90 74L45 85L57 65Q61 58 69 56L79 53Q89 51 87 40Q86 32 77 34L43 43Q28 46 16 62Z"/>
+  </g>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+   <text x="181" y="165" font-weight="700" font-size="92" letter-spacing="-4" fill="#faf9ff">Plyfinch</text>
+   <text x="75" y="238" font-size="30" font-weight="500" fill="#e0dcfa">Your workspace, one shortcut away.</text>
+  </g>
+ </g>
+</svg>

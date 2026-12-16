@@ -10,7 +10,7 @@
     <Product>Plyfinch</Product>
     <Title>Plyfinch</Title>
     <Description>Plyfinch workspace manager</Description>
-    <Version>0.17.0</Version>
+    <Version>0.17.1</Version>
     <ApplicationIcon>Brand/plyfinch.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>

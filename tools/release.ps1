@@ -43,7 +43,15 @@ try {
     # Never generate public notes from private commits or pull request titles.
     if (!$notes) { $notes = "Plyfinch $version for Windows x64. Download the standalone installer or the portable ZIP and verify it using SHA256SUMS.txt." }
     $notes | Set-Content dist\notes.md -Encoding utf8NoBOM
-    $allow = @('README.md','CHANGELOG.md','browser-connections.md','assets/home.png','assets/setup.png','assets/projects.png','assets/plyfinch.png')
+    # A small static fallback for clients behind GitHub's anonymous API rate limit.
+    $packages = foreach ($name in 'Plyfinch-Setup.exe','Plyfinch-win-x64.zip') {
+        $file = Get-Item -LiteralPath "dist\$name"
+        @{name=$name; size=$file.Length; digest='sha256:'+(Get-FileHash -LiteralPath $file.FullName).Hash.ToLowerInvariant()}
+    }
+    @{tag_name="v$version"; body=$notes; draft=$false; prerelease=$false; assets=$packages} |
+        ConvertTo-Json -Depth 4 | Set-Content dist\update.json -Encoding utf8NoBOM
+    $allow = @('README.md','CHANGELOG.md','browser-connections.md','assets/home.png','assets/setup.png','assets/projects.png','assets/plyfinch.png',
+        'assets/panorama.png','assets/installer.png','assets/portable.png')
     $site = Join-Path $PWD ".test\public-$([guid]::NewGuid().ToString('N'))"
     git -c credential.helper= -c 'credential.helper=!gh auth git-credential' clone $url $site
     if ((git -C $site remote get-url --push origin) -ne $url) { throw 'Unsafe release remote' }
@@ -58,5 +66,5 @@ try {
         git -C $site -c user.name=neelrajdev -c user.email=317959812+neelrajdev@users.noreply.github.com commit -m "Document Plyfinch $version"
         git -C $site -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
     }
-    gh release create "v$version" dist\Plyfinch-Setup.exe dist\Plyfinch-win-x64.zip dist\SHA256SUMS.txt --repo $repo --target main --latest --title "Plyfinch $version for Windows" --notes-file dist\notes.md
+    gh release create "v$version" dist\Plyfinch-Setup.exe dist\Plyfinch-win-x64.zip dist\SHA256SUMS.txt dist\update.json --repo $repo --target main --latest --title "Plyfinch $version for Windows" --notes-file dist\notes.md
 } finally { Pop-Location }

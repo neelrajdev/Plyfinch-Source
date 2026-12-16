@@ -44,6 +44,10 @@ class Smoke
         var vault=new Vault(dir);
         app.Startup+=async (_,_)=>{
           try {
+            if(args is ["settings-update",var expected]){
+                await UpdateTests.Settings(vault,new Version(expected));
+                exit=0;return;
+            }
             if(args.FirstOrDefault()=="projects"){
                 await ProjectTests.Run(vault,dir);
                 exit=0;return;
