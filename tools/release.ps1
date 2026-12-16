@@ -1,7 +1,32 @@
 # Only publish after pack.ps1 succeeds. Both check modes are read-only.
-param([switch]$PlanOnly, [switch]$VerifyOnly)
+param([switch]$PlanOnly, [switch]$VerifyOnly, [switch]$DocsOnly)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
+
+function Sync-ReleaseDocs {
+    $allow = @('README.md','LICENSE','CONTRIBUTING.md','SECURITY.md','CHANGELOG.md','browser-connections.md','assets/home.png','assets/setup.png','assets/projects.png','assets/plyfinch.png',
+        'assets/panorama.png','assets/installer.png','assets/portable.png')
+    $site = Join-Path $PWD ".test\public-$([guid]::NewGuid().ToString('N'))"
+    git -c credential.helper= -c 'credential.helper=!gh auth git-credential' clone $url $site
+    if ((git -C $site remote get-url --push origin) -ne $url) { throw 'Unsafe release remote' }
+    New-Item -ItemType Directory -Path "$site\assets" -Force | Out-Null
+    foreach ($path in $allow) {
+        $source = switch ($path) {
+            'browser-connections.md' { 'docs/browser-connections.md' }
+            { $_ -in 'README.md','LICENSE','SECURITY.md','CONTRIBUTING.md' } { $path }
+            default { "public/$path" }
+        }
+        Copy-Item -LiteralPath $source -Destination "$site/$path" -Force
+    }
+    git -C $site add -- $allow
+    $unexpected = git -C $site diff --cached --name-only | Where-Object { $_ -notin $allow }
+    if ($unexpected) { throw 'Unexpected public content' }
+    if (git -C $site status --porcelain) {
+        git -C $site -c user.name=neelrajdev -c user.email=317959812+neelrajdev@users.noreply.github.com commit -m "Document Plyfinch $version"
+        git -C $site -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
+    }
+}
+
 Push-Location (Split-Path $PSScriptRoot)
 try {
     $repo = 'neelrajdev/Plyfinch'
@@ -16,6 +41,7 @@ try {
     $version = ([xml](Get-Content Checkpoint\Checkpoint.csproj -Raw)).Project.PropertyGroup.Version
     if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Expected a stable version' }
     if ((gh api "repos/$repo" --jq .visibility) -ne 'public') { throw 'Check release repository' }
+    if ($DocsOnly) { Sync-ReleaseDocs; return }
     if ($VerifyOnly) {
         $probe = Join-Path $PWD ".test\probe-$([guid]::NewGuid().ToString('N'))"
         git -c credential.helper= -c 'credential.helper=!gh auth git-credential' clone --depth 1 --branch main --no-checkout $url $probe
@@ -50,21 +76,6 @@ try {
     }
     @{tag_name="v$version"; body=$notes; draft=$false; prerelease=$false; assets=$packages} |
         ConvertTo-Json -Depth 4 | Set-Content dist\update.json -Encoding utf8NoBOM
-    $allow = @('README.md','CHANGELOG.md','browser-connections.md','assets/home.png','assets/setup.png','assets/projects.png','assets/plyfinch.png',
-        'assets/panorama.png','assets/installer.png','assets/portable.png')
-    $site = Join-Path $PWD ".test\public-$([guid]::NewGuid().ToString('N'))"
-    git -c credential.helper= -c 'credential.helper=!gh auth git-credential' clone $url $site
-    if ((git -C $site remote get-url --push origin) -ne $url) { throw 'Unsafe release remote' }
-    New-Item -ItemType Directory -Path "$site\assets" -Force | Out-Null
-    foreach ($path in $allow) {
-        Copy-Item -LiteralPath "public/$path" -Destination "$site/$path" -Force
-    }
-    git -C $site add -- $allow
-    $unexpected = git -C $site diff --cached --name-only | Where-Object { $_ -notin $allow }
-    if ($unexpected) { throw 'Unexpected public content' }
-    if (git -C $site status --porcelain) {
-        git -C $site -c user.name=neelrajdev -c user.email=317959812+neelrajdev@users.noreply.github.com commit -m "Document Plyfinch $version"
-        git -C $site -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
-    }
+    Sync-ReleaseDocs
     gh release create "v$version" dist\Plyfinch-Setup.exe dist\Plyfinch-win-x64.zip dist\SHA256SUMS.txt dist\update.json --repo $repo --target main --latest --title "Plyfinch $version for Windows" --notes-file dist\notes.md
 } finally { Pop-Location }

@@ -10,7 +10,7 @@ try {
     $output = Join-Path $stage 'Plyfinch'
     & $dotnet publish .\Checkpoint\Checkpoint.csproj -c Release -o $output --self-contained false -p:DebugType=None
     if ($LASTEXITCODE -ne 0) { throw 'Publish failed' }
-    Copy-Item -LiteralPath public\README.md,public\browser-connections.md,docs\Glacier.plyfinch-theme.json -Destination $output
+    Copy-Item -LiteralPath README.md,LICENSE,docs\browser-connections.md,docs\Glacier.plyfinch-theme.json -Destination $output
     New-Item -ItemType Directory -Force -Path .\dist | Out-Null
     Copy-Item -LiteralPath $output -Destination .\dist -Recurse -Force
     Compress-Archive -LiteralPath $output -DestinationPath .\dist\Plyfinch-win-x64.zip -Force

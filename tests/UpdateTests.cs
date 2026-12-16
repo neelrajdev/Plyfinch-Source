@@ -37,7 +37,7 @@ static class UpdateTests
         };
         timer.Start();
         Click(button);
-        var (title,detail)=await result.Task.WaitAsync(TimeSpan.FromSeconds(55));
+        var (title,detail)=await result.Task.WaitAsync(TimeSpan.FromSeconds(75));
         Console.WriteLine($"Settings {AppRelease.Current}: {title} {detail}");
         if(expected>AppRelease.Current){
             if(title!=$"Version {expected} is available." || !detail.Contains("Plyfinch-win-x64.zip"))
@@ -47,11 +47,11 @@ static class UpdateTests
         Console.WriteLine("PASS Settings update prompt");
     }
     static async Task CheckFallback(string json){
-        foreach(var code in new[]{System.Net.HttpStatusCode.Forbidden,System.Net.HttpStatusCode.TooManyRequests}){
+        foreach(var code in new System.Net.HttpStatusCode?[]{System.Net.HttpStatusCode.Forbidden,System.Net.HttpStatusCode.TooManyRequests,null}){
             var calls=new List<string>();
             var release=await AppRelease.Lookup(false,url=>{
                 calls.Add(url);
-                if(calls.Count==1)throw new HttpRequestException("Rate limited",null,code);
+                if(calls.Count==1)throw code==null?new TaskCanceledException():new HttpRequestException("Rate limited",null,code);
                 return Task.FromResult(json);
             });
             if(calls.Count!=2 || calls[1]!="https://github.com/neelrajdev/Plyfinch/releases/latest/download/update.json" ||

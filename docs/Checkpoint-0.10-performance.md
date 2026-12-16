@@ -1,6 +1,6 @@
 # Checkpoint 0.10.0 · Windows x64
 
-**13 December 2026** · Release build · [Raw measurements](memory-010.log)
+**13 December 2026** · Release build
 
 The gaming tray and one connected browser relay used **15.05 MiB** combined. The dashboard peaked at **186.3 MiB** during repeated browsing and searches. The empty published dashboard used 150.6 MiB five seconds after opening.
 
@@ -31,5 +31,4 @@ The isolated library contained 80 snapshots, each with 1,000 synthetic tabs in 5
 
 To reproduce the load test, close Checkpoint and run **tests/memory.ps1** from the source directory. The helper checks require the application to be closed.
 
-[Previous run](superpowers/plans/2026-12-13-workspaces.md) · [Example theme](Glacier.checkpoint-theme.json)
-
+[Example theme](Glacier.checkpoint-theme.json)

@@ -23,7 +23,7 @@ try {
     $source = Join-Path $work ([guid]::NewGuid().ToString('N'))
     & $dotnet publish Checkpoint\Checkpoint.csproj -c Release -r win-x64 --self-contained true -o $source -p:DebugType=None
     if ($LASTEXITCODE) { throw 'Self-contained publish failed' }
-    Copy-Item -LiteralPath public\README.md,public\browser-connections.md,docs\Glacier.plyfinch-theme.json -Destination $source
+    Copy-Item -LiteralPath README.md,LICENSE,docs\browser-connections.md,docs\Glacier.plyfinch-theme.json -Destination $source
     $packages = (Get-Content Checkpoint\obj\project.assets.json -Raw | ConvertFrom-Json -AsHashtable).packageFolders.Keys | Select-Object -First 1
     $runtime = (Get-Content "$source\Plyfinch.runtimeconfig.json" -Raw | ConvertFrom-Json).runtimeOptions.includedFrameworks[0].version
     $core = "$packages\microsoft.netcore.app.runtime.win-x64\$runtime"

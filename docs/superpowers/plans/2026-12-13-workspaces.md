@@ -6,7 +6,7 @@
 
 **Tech stack** — .NET 10, WPF, Windows native messaging, JavaScript and Zig.
 
-**Spec** — [Checkpoint product vision](../../../Checkpoint-Product-Vision.pdf), pages 2–7. Skip commercial services and launch work. No forced closes, silent registrations or automatic uploads.
+**Scope** — No forced closes, silent registrations or automatic uploads.
 
 ## 1. Workspace migration and navigation
 - [x] In Session.cs retain the original index keys, add optional settings, notes, launch targets, rule and ordering data. Verify round trips with legacy saves and test-only vaults.

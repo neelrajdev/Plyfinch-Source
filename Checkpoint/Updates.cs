@@ -11,15 +11,21 @@ public sealed record AppRelease(Version Version,string Notes,string Asset,long S
 {
     public static readonly Version Current=new(typeof(AppRelease).Assembly.GetName().Version!.ToString(3));
     const string Repository="neelrajdev/Plyfinch";
-    static readonly HttpClient Client=new(){Timeout=TimeSpan.FromSeconds(20),MaxResponseContentBufferSize=1024*1024};
+    // GitHub asset redirects can outlast the first connection attempt on dual-stack networks.
+    static readonly HttpClient Client=new(){Timeout=TimeSpan.FromSeconds(50),MaxResponseContentBufferSize=1024*1024};
     static AppRelease()=>Client.DefaultRequestHeaders.UserAgent.ParseAdd("Plyfinch/"+Current);
 
-    public static Task<AppRelease> Latest(bool installed)=>Lookup(installed,Client.GetStringAsync);
+    public static Task<AppRelease> Latest(bool installed)=>Lookup(installed,async url=>{
+        if(!url.StartsWith("https://api.github.com/",StringComparison.Ordinal))return await Client.GetStringAsync(url);
+        using var timeout=new CancellationTokenSource(TimeSpan.FromSeconds(15));
+        return await Client.GetStringAsync(url,timeout.Token);
+    });
     public static async Task<AppRelease> Lookup(bool installed,Func<string,Task<string>> get){
         string json;
         try{
             json=await get($"https://api.github.com/repos/{Repository}/releases/latest");
-        }catch(HttpRequestException e) when(e.StatusCode is System.Net.HttpStatusCode.Forbidden or System.Net.HttpStatusCode.TooManyRequests){
+        }catch(Exception e) when(e is OperationCanceledException ||
+            e is HttpRequestException {StatusCode:System.Net.HttpStatusCode.Forbidden or System.Net.HttpStatusCode.TooManyRequests}){
             // Shared networks may exhaust the anonymous API quota. Use the same
             // parser and pinned repository download paths for both responses.
             json=await get($"https://github.com/{Repository}/releases/latest/download/update.json");
